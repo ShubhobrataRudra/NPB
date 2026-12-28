@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8fafc">
-<meta name="description" content="Interactive figures for Shubhobrata Rudra’s study of local couplings, spatial link records and the hidden width on a ring.">
+<meta name="description" content="The interactive figures accompany Shubhobrata Rudra’s paper on the identification of local couplings in two-dimensional gauge theory from spatial link records.">
 <title>Identification of local couplings in two-dimensional gauge theory from spatial link records</title>
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#workspace">Skip to figure</a>
+<a class="skip" href="#workspace">Skip to the figure</a>
 <header>
   <div class="wrap bar">
     <div class="brand"><img src="assets/mark.svg" alt="" width="38" height="38">Interactive figures</div>
@@ -23,8 +23,8 @@
           <button data-save="svg">Vector figure <b>SVG</b></button>
           <button data-save="png">Raster figure <b>PNG</b></button>
           <button data-save="csv">Numerical data <b>CSV</b></button>
-          <button data-save="json">Current values <b>JSON</b></button>
-          <button data-save="print">Print this view<span data-icon="print"></span></button>
+          <button data-save="json">Selected values <b>JSON</b></button>
+          <button data-save="print">Print figure and notes<span data-icon="print"></span></button>
         </div>
       </div>
     </div>
@@ -36,7 +36,7 @@
     <div class="author"><strong>Shubhobrata Rudra</strong><span>National Institute of Technology Rourkela</span></div>
   </div>
   <nav id="chapters" aria-label="Figures"></nav>
-  <div id="modes" aria-label="Views"></div>
+  <div id="modes" aria-label="Related calculations"></div>
   <div id="workspace" tabindex="-1">
     <figure>
       <div class="figure-top"><h2 id="heading"></h2><button id="expand" class="square" aria-label="Enlarge figure" title="Enlarge figure"><span data-icon="expand"></span></button></div>
@@ -44,7 +44,7 @@
       <figcaption id="caption"></figcaption>
     </figure>
     <aside aria-labelledby="params">
-      <div class="params"><h2 id="params"><span data-icon="sliders"></span>Parameters</h2><button id="reset" title="Restore this view"><span data-icon="reset"></span>Reset</button></div>
+      <div class="params"><h2 id="params"><span data-icon="sliders"></span>Parameters</h2><button id="reset" title="Restore the initial values for this figure"><span data-icon="reset"></span>Reset</button></div>
       <div id="inputs"></div>
       <div id="result" role="status"></div>
     </aside>

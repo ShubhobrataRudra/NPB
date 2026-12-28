@@ -96,51 +96,63 @@
       0,
       'Spatial observations',
       plates[0].title,
-      'Drag to rotate the ring or select a link.',
+      'Select a link to vary its coupling. Drag the ring to rotate it.',
     ],
     [
       'networks',
       1,
       'Hidden width',
       'Dependence of the hidden width on the unmonitored flux',
-      'Select a point on any of the three curves.',
+      'Select a point to compare the three widths at the same flux.',
     ],
     [
       'closed-loops',
       1,
       'Closed loops',
       'Two loops joined by one bridge',
-      'The two exponents differ by twice the bridge coupling.',
+      'The two decay exponents differ by twice the coupling of the bridge.',
     ],
-    ['the-ring', 2, 'Sharp widths', 'Sharp widths on the ring', 'The curves give widths in coupling units.'],
-    ['swap', 2, 'Swapping two couplings', 'Swapping two couplings', 'Both axes are in units of M/v₂.'],
+    [
+      'the-ring',
+      2,
+      'Sharp widths',
+      'Sharp widths on the ring',
+      'Both widths have the same units as the link couplings.',
+    ],
+    [
+      'swap',
+      2,
+      'Swapping two couplings',
+      'Swapping two couplings',
+      'Both axes show changes in units of M/v₂.',
+    ],
     [
       'arcs',
       2,
       'Arc width',
       'Hidden width of an arc',
-      'Select a point to compare it with the limiting width.',
+      'Select a point to compare the width on a finite ring with its limit.',
     ],
     [
       'time-slices',
       3,
       'Spectral masses',
       'Noise covariance and the number of slices',
-      'Select a level in the key to inspect its boundary.',
+      'Select an entry in the key to trace the corresponding boundary.',
     ],
     [
       'hidden-changes',
       3,
       'Hidden changes',
-      'The criterion for a change on six links',
-      'The outlined point gives the two spectral masses.',
+      'Hidden changes on a ring of six links',
+      'The circle marks the pair of spectral masses.',
     ],
     [
       'width-ratios',
       3,
       'Width ratios',
-      'Axis and diagonal suprema for unknown noise',
-      'The abscissae are the listed record lengths.',
+      'Effect of the number of slices on the width ratios',
+      'The rightmost points give the limits as N → ∞.',
     ],
   ];
   const initial = [
@@ -275,9 +287,9 @@
           input('D', 'Coupling ' + D, 1.2, 4.2, 0.1, (v) => num(v, 1), '1.2', '4.2') +
           input('angle', 'Viewing angle', -180, 180, 1, (v) => v + '°', '−180°', '180°') +
           '<hr><div class="switches">' +
-          toggle('frames', 'Gauge frames') +
-          toggle('field', 'External field ' + sym('B', 'n')) +
-          toggle('probe', 'Probe reading ' + sym('Z', 'j,n')) +
+          toggle('frames', 'Show the gauge frames') +
+          toggle('field', 'Show the external field ' + sym('B', 'n')) +
+          toggle('probe', 'Show the probe reading ' + sym('Z', 'j,n')) +
           '</div>';
         break;
       case 1:
@@ -292,10 +304,10 @@
             '0.00316',
             '3.162',
           ) +
-          hint('Each member of the chosen loop basis has an independent flux response of amplitude ρ.') +
+          hint('The loops of the chosen basis have independent flux responses of the same amplitude ρ.') +
           actions([
-            ['stepDown', 'Smaller ρ'],
-            ['stepUp', 'Larger ρ'],
+            ['stepDown', 'Decrease ρ'],
+            ['stepUp', 'Increase ρ'],
           ]);
         break;
       case 2:
@@ -310,33 +322,33 @@
         break;
       case 3:
         html =
-          input('k', 'Links <i>k</i>', 2, 50, 1) +
-          input('j', 'Pairs <i>j</i>', 1, Math.floor(s.k / 2), 1) +
+          input('k', 'Number of links <i>k</i>', 2, 50, 1) +
+          input('j', 'Pairs in the contrast <i>j</i>', 1, Math.floor(s.k / 2), 1) +
           flux() +
           select('noise', 'Noise covariance', [
             ['known', 'Known'],
             ['unknown', 'Unknown'],
-            ['strength', 'One strength'],
+            ['strength', 'yI, y unknown'],
           ]) +
-          select('N', 'Slices <i>N</i>', keys) +
+          select('N', 'Number of slices <i>N</i>', keys) +
           input('M', 'Budget ' + M, 0.1, 4, 0.05, (v) => num(v, 2)) +
-          input('delta', 'Interval Δ', 0.1, 2, 0.1, (v) => num(v, 1)) +
+          input('delta', 'Slice separation Δ', 0.1, 2, 0.1, (v) => num(v, 1)) +
           input('tau', 'Averaging time τ', 0, s.delta, 0.05, (v) => num(v, 2));
         break;
       case 4:
         html =
           input('rho', 'Unmonitored flux ρ', 0.01, 0.6, 0.01, (v) => num(v, 2), '0.01', '0.60') +
-          input('b', 'Lower coupling <i>b</i>', 0, 1, 0.01, (v) => num(v, 2)) +
+          input('b', 'Smaller coupling <i>b</i>', 0, 1, 0.01, (v) => num(v, 2)) +
           input('g', 'Gap <i>g</i>', 0, 0.125, 'any', (v) => num(v, 6)) +
-          actions([['limit', 'Set g to the limiting gap']]) +
+          actions([['limit', 'Set <i>g</i> to its limiting value']]) +
           hint(
-            'Known noise, sharp slices and M = Δ = 1. The reference outlines give the sections at ρ = 0.25 and 0.6.',
+            'The calculation assumes known noise covariance, sharp slices and M = Δ = 1. The two reference sections correspond to ρ = 0.25 and 0.6.',
           );
         break;
       case 5:
         html =
-          select('k', 'Links <i>k</i>', [32, 128, 2048]) +
-          select('f', 'Arc fraction <i>f</i>', [
+          select('k', 'Number of links <i>k</i>', [32, 128, 2048]) +
+          select('f', 'Fraction of the ring <i>f</i>', [
             [0.5, '1/2'],
             [0.125, '1/8'],
           ]) +
@@ -351,7 +363,7 @@
             sig(sigma(12)),
           ) +
           hint(
-            'The symbols give the finite-ring widths. The curve gives the limit as k → ∞ and ρ → 0 with ρ√k fixed.',
+            'The symbols mark the widths on a ring of k links, whilst the curve gives the limit as k → ∞ and ρ → 0 with ρ√k fixed.',
           );
         break;
       case 6:
@@ -408,16 +420,14 @@
             ['single', 'Single link'],
             ['pair', 'Exchange'],
           ]) +
-          hint(
-            'Three sharp slices. Each entry lies between −100 and 100. The test concerns the existence of two admissible models.',
-          );
+          hint('The test uses three sharp slices. Each entry may range from −100 to 100.');
         break;
       case 8:
         html =
-          select('N', 'Slices <i>N</i>', keys) +
+          select('N', 'Number of slices <i>N</i>', keys) +
           input('tau', 'Averaging fraction τ/Δ', 0, 1, 0.01, (v) => num(v, 2)) +
           hint(
-            'The noise contributes the same covariance to increments of either length, whilst the Brownian contribution increases with the separation of the slices.',
+            'The noise contributes the same covariance to increments over one and two slices, whilst the Brownian contribution increases with their separation.',
           );
     }
     $('inputs').innerHTML = html;
@@ -452,7 +462,7 @@
       section = '';
     snapshot = clone(s);
     const heading = views[mode][3];
-    $('heading').innerHTML = '<b>Figure ' + (chapter + 1) + '.</b>' + heading;
+    $('heading').innerHTML = '<b>Figure ' + (chapter + 1) + '.</b> ' + heading;
     $('chart').toggleAttribute('data-drag', mode === 0);
     let guide = views[mode][4];
     switch (mode) {
@@ -472,19 +482,31 @@
         const total = s.D.reduce((a, b) => a + b, 0);
         snapshot = { ...s, total, loop_expectation_t1: Math.exp(-total) };
         result = row('Total coupling ∑ ' + D, num(total, 1));
-        section = 'Records of link variables';
+        section = 'The link record and the Wilson loop';
         note =
-          '<p>' +
-          plates[0].caption +
-          '</p>' +
+          '<p>The thickness and shade of a link represent its coupling ' +
+          D +
+          '. Each link retains its coupling on all three slices, whilst the arrows at its ends follow the drift of the gauge frames.</p>' +
+          '<p>On slice <i>n</i> the link record ' +
+          sym('Y', 'e,n') +
+          ' contains the unwrapped link variable ' +
+          sym('X', 'e,n') +
+          ', the contribution ' +
+          sym('u', 'e,n') +
+          ' of the frames and the external field, and the measurement error ' +
+          sym('η', 'e,n') +
+          '. The probe on the middle slice records one component of the field ' +
+          sym('B', 'n') +
+          '.</p>' +
           eq(
             'Y<sub>e,n</sub> = X<sub>e,n</sub> + u<sub>e,n</sub> + η<sub>e,n</sub>, &emsp; u<sub>e,n</sub> = p<sub>e₊,n</sub> − p<sub>e₋,n</sub> + (w<sub>e</sub>, B<sub>n</sub>)<br>Z<sub>j,n</sub> = (χ<sub>j</sub>, B<sub>n</sub>) + ξ<sub>j,n</sub>',
           ) +
-          '<p>The real number ' +
+          '<p>The frame ' +
           sym('p', 'v,n') +
-          ' specifies the frame at site <i>v</i> on slice <i>n</i>. Its variation between slices constitutes the gauge noise. The switches alter only the drawing.</p><p>On a ring with trivial initial holonomy, the expectation of the Wilson loop in U(1) is exp(−<i>t</i> ∑ ' +
+          ' at site <i>v</i> may vary from one slice to the next. This variation constitutes the gauge noise.</p>' +
+          '<p>In U(1) gauge theory with trivial initial holonomy, the expectation of the Wilson loop round the ring at Euclidean time <i>t</i> &gt; 0 is exp(−<i>t</i> ∑ ' +
           D +
-          '). Two profiles with the same integral give the same expectation, irrespective of the share of the integral carried by each link.</p>';
+          '). The expectation determines the total coupling. A redistribution of this total amongst the links leaves it unaltered.</p>';
         break;
       }
       case 1: {
@@ -494,17 +516,19 @@
         data = [['rho', 'bridge', 'ring', 'tetrahedron'], ...Reference.orders];
         result =
           title('Hidden width in units of ' + unit) +
-          row('Bridge', sig(b)) +
-          row('Ring', sig(a)) +
-          row('Tetrahedron', sig(t)) +
+          row('Bridge of the dumbbell', sig(b)) +
+          row('Link of the ring', sig(a)) +
+          row('Link of the tetrahedron', sig(t)) +
           hint(
-            'Each curve joins the 25 widths obtained by semidefinite optimisation. The axes are logarithmic.',
+            'Semidefinite optimisation gives the width at each of 25 flux amplitudes. Both axes have logarithmic scales.',
           );
         section = 'Orders of the hidden width';
         note =
-          '<p>' +
-          plates[1].caption.split(' Equations')[0] +
-          '</p><p>For the series sum both arguments of the covariance involve a closed flow. For the exchange within a series only one does. This accounts for the different powers of ρ.</p>';
+          '<p>Two admissible models may differ in their couplings and still give the same joint law of the records. Such a change is hidden. The hidden width of a link coupling is the supremum of its absolute change over all such pairs of models.</p>' +
+          '<p>For known noise covariance, the width on the bridge of the dumbbell remains of order one as ρ ↓ 0. The width on a link of the ring has order ρ, whilst that on a link of the tetrahedron has order ρ². The unit of width is ' +
+          unit +
+          '.</p>' +
+          '<p>On a ring, closed U(1) loops determine only the sum of the couplings. For a series sum, a closed flow enters both arguments of the covariance. For an exchange between two links in series it enters only one.</p>';
         break;
       }
       case 2: {
@@ -523,12 +547,19 @@
           title('Decay exponents for SU(2)') +
           row('Spin 0', num(a)) +
           row('Spin 1', num(b)) +
-          row('Difference', num(b - a));
+          row('Difference 2' + sym('D', 'b'), num(b - a));
         section = 'Identification from closed loops';
         note =
-          '<p>The bridge cancels from every abelian holonomy. For SU(2), the observable tr(U<sub>a</sub>U<sub>b</sub>U<sub>c</sub>U<sub>b</sub><sup>−1</sup>) traverses the bridge in both directions. It is a sum of two spin networks, with spin <i>j</i> = 0 and <i>j</i> = 1 on the bridge.</p>' +
-          eq('ℰ<sub>j</sub> = ¾ (D<sub>a</sub> + D<sub>c</sub>) + j(j + 1) D<sub>b</sub>, &emsp; j = 0, 1') +
-          '<p>The curves give exp(−<i>t</i>ℰ<sub>j</sub>). Their decay exponents determine the coupling of the bridge.</p>';
+          '<p>Let <i>U</i><sub>a</sub> and <i>U</i><sub>c</sub> denote the holonomies of the two loops and <i>U</i><sub>b</sub> that of the bridge. A closed path crosses the bridge as often in one direction as in the other. The two contributions cancel in U(1).</p>' +
+          '<p>In SU(2) the observable tr(U<sub>a</sub>U<sub>b</sub>U<sub>c</sub>U<sub>b</sub><sup>−1</sup>) is a sum of two spin networks. The bridge carries spin 0 in one and spin 1 in the other. If ' +
+          sym('D', 'a') +
+          ' and ' +
+          sym('D', 'c') +
+          ' are the total couplings of the loops and ' +
+          sym('D', 'b') +
+          ' is the coupling of the bridge, the decay exponents are</p>' +
+          eq('ℰ<sub>j</sub> = ¾ (D<sub>a</sub> + D<sub>c</sub>) + j(j + 1) D<sub>b</sub>, &emsp; j = 0, 1.') +
+          '<p>For spin <i>j</i> the normalised correlation at separation <i>t</i> is exp(−<i>t</i>ℰ<sub>j</sub>). Subtracting the two exponents eliminates the contributions of both loops and gives <i>D</i><sub>b</sub> = (ℰ<sub>1</sub> − ℰ<sub>0</sub>)/2.</p>';
         break;
       }
       case 3: {
@@ -552,13 +583,19 @@
           total_width: t,
           contrast_width: c,
         };
-        result = row('Total', sig(t)) + row('Balanced contrast', sig(c));
-        if (s.rho === 0) result += hint('A fully monitored loop fixes every coupling.');
-        section = 'Sharp widths on the ring';
+        result = row('Width of the total', sig(t)) + row('Width of the contrast', sig(c));
+        if (s.rho === 0)
+          result += hint('At ρ = 0 the loop is fully monitored and the records fix every coupling.');
+        section = 'The total coupling and a balanced contrast';
         note =
-          '<p>A balanced contrast ' +
+          '<p>The vector <b>1</b> assigns unit weight to each of the <i>k</i> links. A balanced contrast ' +
           sym('c', 'j') +
-          ' has <i>j</i> entries equal to 1, <i>j</i> equal to −1 and zeros elsewhere. For ρ &gt; 0 put θ = 1/ρ² − 1/<i>k</i>.</p>' +
+          ' assigns weight 1 to <i>j</i> links, −1 to another <i>j</i> and zero to the remainder. It measures the difference between the two sums of couplings.</p>' +
+          '<p>For ρ &gt; 0, put θ = 1/ρ² − 1/<i>k</i>. Let ' +
+          alpha +
+          ' and ' +
+          beta +
+          ' denote the axis and diagonal suprema of the admissible region. The total and the contrast then have hidden widths</p>' +
           eq(
             omega +
               '(<b>1</b>) = ' +
@@ -567,17 +604,18 @@
               omega +
               '(c<sub>j</sub>) = 2j ' +
               beta +
-              ' / (j − 1 + √(1 + 2jθ))',
+              ' / (j − 1 + √(1 + 2jθ)).',
           ) +
-          '<p>For known noise, ' +
+          '<p>For known noise covariance, ' +
           alpha +
           ' = ' +
           beta +
           ' = ' +
           unit +
-          ' and ' +
+          ', where ' +
           v2 +
-          ' = 2(2Δ − τ/3). For unknown covariance the axis and diagonal suprema depend on the number of slices. For one unknown strength the link noise has covariance <i>yI</i> and is independent of probe noise of known covariance. The total then has the unknown-noise width, whilst each contrast has the known-noise width.</p>';
+          ' = 2(2Δ − τ/3). With unknown covariance both suprema depend on the number of slices.</p>' +
+          '<p>Suppose now that only the common variance <i>y</i> of the link noise is unknown. The link noise has covariance <i>yI</i> and is independent of the probe noise, whose covariance is known. The width of the total is then the same as for unknown covariance, whilst every contrast retains its width for known covariance.</p>';
         break;
       }
       case 4: {
@@ -594,20 +632,20 @@
           row('Limiting gap ' + sym('g', 'max'), num(limit, 6)) +
           row('Couplings', num(s.b, 3) + ', ' + num(s.b + s.g, 3)) +
           row(
-            'At ' + sym('g', 'max') + ' &nbsp; ' + sym('h', '+') + ', ' + sym('h', '−'),
+            sym('h', '+') + ', ' + sym('h', '−') + ' at ' + sym('g', 'max'),
             num(hPlus, 3) + ', ' + num(hMinus, 3),
           );
         section = 'A common law at the limiting gap';
         note =
-          '<p>Consider a ring of two links with couplings <i>D</i> = (<i>b</i>, <i>b</i> + <i>g</i>). Interchanging them gives <i>d</i> = <i>g</i>(1, −1) and ' +
+          '<p>Let the two couplings be <i>b</i> and <i>b</i> + <i>g</i>, where <i>b</i> ≥ 0 and <i>g</i> ≥ 0 denotes the gap between them. Interchanging the couplings preserves their sum. The change <i>d</i> = <i>g</i>(1, −1) gives equal spectral masses ' +
           sym('p', '±') +
-          ' = √2 <i>g</i>/ρ. For known noise the swap is hidden if and only if</p>' +
+          ' = √2 <i>g</i>/ρ. With known noise covariance the swap is hidden if and only if</p>' +
           eq('g ≤ g<sub>max</sub> = ρM / (√2 v<sub>2</sub>).') +
-          '<p>At the limiting gap, before noise is added, the common covariance has diagonal blocks ' +
+          '<p>At the limiting gap the link records can have the same Gaussian law under both models. Before the addition of measurement noise, their common covariance has diagonal blocks ' +
           sym('h', '+') +
           '<i>K</i> and off-diagonal blocks ' +
           sym('h', '−') +
-          '<i>K</i>. The covariance is invariant under exchange of the two links.</p>';
+          '<i>K</i>, where <i>K</i> is the temporal covariance per unit coupling. Interchanging the links leaves this covariance unaltered.</p>';
         break;
       }
       case 5: {
@@ -633,11 +671,13 @@
           row('Absolute difference', sig(Math.abs(actual - lim)));
         section = 'The continuum limit';
         note =
-          '<p>At fixed <i>k</i>, the width of the arc tends to zero with ρ. At fixed ρ &gt; 0 and known noise, the limiting width is ' +
+          '<p>An arc occupies a fixed fraction <i>f</i> of the ring, where 0 &lt; <i>f</i> &lt; 1. The width of the sum of its couplings depends on the order in which ρ tends to zero and <i>k</i> tends to infinity.</p>' +
+          '<p>For a fixed number of links, the width tends to zero with ρ. If instead ρ &gt; 0 remains fixed and the noise covariance is known, the width tends to ' +
           unit +
-          ' for every fixed arc of fractional length 0 &lt; <i>f</i> &lt; 1, however short. If ρ√<i>k</i> → <i>s</i> ∈ (0, ∞), the limiting width in units of ' +
+          ' as <i>k</i> increases, however short the arc.</p>' +
+          '<p>Suppose that <i>k</i> → ∞ and ρ → 0 together, with ρ√<i>k</i> → <i>s</i> ∈ (0, ∞). The limiting width in units of ' +
           unit +
-          ' is</p>' +
+          ' is then</p>' +
           eq('σ / (1 + σ), &emsp; σ = s√(f(1 − f)).');
         break;
       }
@@ -684,37 +724,38 @@
             ]),
           ),
         ];
-        result = row('Axis supremum / μ', num(a)) + row('Diagonal supremum / μ', num(b));
+        result = row('Axis supremum α/μ', num(a)) + row('Diagonal supremum β/μ', num(b));
         if (exact)
           result +=
             badge(
-              z.inside ? 'In the region' : z.excluded ? 'Excluded boundary' : 'Outside the region',
+              z.inside ? 'In the region' : z.excluded ? 'Excluded boundary point' : 'Outside the region',
               !z.inside,
             ) +
             hint(
               known
-                ? 'Sharp slices give the square [0, 2]².'
-                : 'A mass equal to 7 requires the other mass to vanish.',
+                ? 'With known noise covariance and sharp slices the region is the square [0, 2]².'
+                : 'If either mass equals 7μ, the other must vanish.',
             );
         else {
-          guide = 'The plotted boundaries show closures.';
+          guide = 'The selected curve bounds the closure of the region.';
           result += hint(
-            'The boundary is drawn through 33 radial samples. These give the closure and do not establish attainment at the boundary.',
+            'The calculation gives the boundary in 33 directions. It leaves open which boundary points belong to the region.',
           );
         }
-        section = 'The three-slice region';
+        section = 'The admissible spectral masses';
         note =
-          '<p>Let <i>N</i> = 3 and put ' +
+          '<p>Put ' +
           sym('t', '±') +
           ' = ' +
           sym('x', '±') +
-          'μ with μ = ' +
+          'μ, where μ = ' +
           M +
-          '/(8Δ). For unknown covariance the pair is in the region if and only if both signs satisfy</p>' +
+          '/(8Δ). With known noise covariance and sharp slices, the region is a square for every <i>N</i> ≥ 3. With unknown covariance, each additional slice imposes further conditions on the two masses.</p>' +
+          '<p>For three slices and unknown covariance, a pair belongs to the region if and only if the following conditions hold for both signs.</p>' +
           eq(
             '0 ≤ x<sub>±</sub> ≤ 7, &emsp; 3x<sub>±</sub> + x<sub>∓</sub> ≤ 24, &emsp; x<sub>±</sub> = 7 ⇒ x<sub>∓</sub> = 0.',
           ) +
-          '<p>For <i>N</i> = 3 the dashed segments exclude their interiors and the open points mark excluded endpoints. The filled points on the diagonal give the diagonal suprema.</p>';
+          '<p>The last condition excludes the interiors of the dashed segments and the two open endpoints. Thus (7, 0) belongs to the region, whilst (7, 3) does not. The filled points on the diagonal mark the corresponding suprema.</p>';
         break;
       }
       case 7: {
@@ -726,25 +767,35 @@
           ['rho', 'noise', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'p_plus', 'p_minus', 'verdict'],
           [s.rho, s.unknown ? 'unknown' : 'known', ...s.d, v.x ?? '', v.y ?? '', v.verdict],
         ];
-        result = badge(v.verdict, v.verdict !== 'Hidden');
+        result = badge(
+          v.verdict === 'Boundary check' ? 'Inconclusive at the boundary' : v.verdict,
+          v.verdict !== 'Hidden',
+        );
         if (v.monitored) {
-          result += hint('Every link is monitored. A hidden change must vanish on every link.');
-          guide = 'At zero unmonitored flux the link condition suffices.';
+          result += hint('All six links are monitored. Only the zero change is hidden.');
+          guide = 'At ρ = 0 the link condition alone suffices.';
         } else {
-          result += row('Positive mass / μ', sig(v.x)) + row('Negative mass / μ', sig(v.y));
+          if (v.x > 8 || v.y > 8) guide = 'The pair of spectral masses lies beyond the scale of the figure.';
+          result +=
+            row('Positive mass ' + sym('p', '+') + '/μ', sig(v.x)) +
+            row('Negative mass ' + sym('p', '−') + '/μ', sig(v.y));
           if (Math.abs(v.margin) <= v.tol)
-            result += hint('The margin is within 10⁻⁹ of zero. Apply the exact inequalities below.');
+            result += hint(
+              'The numerical margin differs from zero by at most 10⁻⁹. The exact inequalities below decide whether the change is hidden.',
+            );
         }
         section = 'Identification with drifting frames';
         note =
-          '<p>A change <i>d</i> is hidden if and only if it vanishes on each monitored link and the two spectral masses lie in the admissible region. For ρ &gt; 0 the cost matrix on a ring is Λ = <i>I</i> + (1/ρ² − 1/<i>k</i>) <b>11</b>ᵀ.</p>' +
+          '<p>Two admissible models with couplings <i>D</i> and <i>D</i> + <i>d</i> may give the same joint law of the records. The change <i>d</i> is then hidden.</p>' +
+          '<p>A change is hidden if and only if it vanishes on every monitored link and its two spectral masses belong to the admissible region.</p>' +
+          '<p>For a ring of <i>k</i> links with ρ &gt; 0 the cost matrix is Λ = <i>I</i> + (1/ρ² − 1/<i>k</i>) <b>11</b>ᵀ. The positive and negative parts of <i>S</i>(<i>d</i>) give the two masses</p>' +
           eq(
             'S(d) = Λ<sup>1/2</sup> diag(d) Λ<sup>1/2</sup>, &emsp; p<sub>±</sub>(d) = tr S(d)<sub>±</sub>.',
           ) +
-          '<p>Put <i>x</i><sub>±</sub> = <i>p</i><sub>±</sub>/μ. ' +
+          '<p>For three sharp slices put <i>x</i><sub>±</sub> = <i>p</i><sub>±</sub>/μ, where μ = <i>M</i>/(8Δ). ' +
           (s.unknown
-            ? 'For both signs, x<sub>±</sub> ≤ 7 and 3x<sub>±</sub> + x<sub>∓</sub> ≤ 24. If one mass equals 7, the other must vanish.'
-            : 'Known noise and sharp slices require max(x<sub>+</sub>, x<sub>−</sub>) ≤ 2.') +
+            ? 'If the noise covariance is unknown, the coordinates must satisfy x<sub>±</sub> ≤ 7 and 3x<sub>±</sub> + x<sub>∓</sub> ≤ 24 for both signs. If either coordinate equals 7, the other must vanish.'
+            : 'For known noise covariance the condition reduces to max(x<sub>+</sub>, x<sub>−</sub>) ≤ 2.') +
           '</p>';
         break;
       }
@@ -769,19 +820,20 @@
         ];
         result =
           title('Suprema in units of μ') +
-          row('Axis', num(a)) +
-          row('Diagonal', num(b)) +
+          row('Axis ' + sym('α', 'u'), num(a)) +
+          row('Diagonal ' + sym('β', 'u'), num(b)) +
           '<hr>' +
           title('Width ratios') +
-          row('Total', num(a * r, 3)) +
+          row('Total coupling', num(a * r, 3)) +
           row('Balanced contrast', num(b * r, 3));
         section = 'Width ratios on a ring';
         note =
-          '<p>For sharp observations the ratio for a balanced contrast falls from 3 at three slices to 2 at four. For even <i>N</i> ≥ 4 it equals (<i>N</i>/2) tan(π/<i>N</i>). As <i>N</i> increases the ratios tend to π/2 for a balanced contrast and approximately 2.217 for the total.</p>' +
+          '<p>Each ratio gives the width for unknown noise covariance divided by the width for known covariance under the same conditions of observation. For sharp slices, the ratio for a balanced contrast falls from 3 at three slices to 2 at four. For even <i>N</i> ≥ 4 it equals (<i>N</i>/2) tan(π/<i>N</i>).</p>' +
+          '<p>As the number of sharp slices increases, the ratio tends to π/2 for a balanced contrast and to approximately 2.217 for the total coupling. Averaging over a time τ multiplies both ratios by the same factor. For the total and the contrast, respectively, the ratios are</p>' +
           eq(
             'α<sub>u</sub> v<sub>2</sub>/M = (α<sub>u</sub>/2μ)(1 − τ/(6Δ)), &emsp; β<sub>u</sub> v<sub>2</sub>/M = (β<sub>u</sub>/2μ)(1 − τ/(6Δ)).',
           ) +
-          '<p>The finite values for the axis at <i>N</i> ≥ 4 and the diagonal at odd <i>N</i> ≥ 5 are numerical. The two horizontal lines give the limiting ratios.</p>';
+          '<p>Semidefinite optimisation gives the axis supremum for finite <i>N</i> ≥ 4 and the diagonal supremum for odd <i>N</i> ≥ 5. The horizontal lines mark the limiting ratios for the selected averaging time.</p>';
       }
     }
     $('chart').innerHTML = svg;
@@ -790,9 +842,9 @@
       '<span>' +
       icon(mode === 0 ? 'drag' : [1, 5, 6, 8].includes(mode) ? 'point' : 'info') +
       guide +
-      '</span><button id="plate">' +
+      '</span><button id="plate" aria-label="Show the original figure">' +
       icon('image') +
-      'Original<span class="extra">figure</span></button>';
+      'Original <span class="extra">figure</span></button>';
     $('notes').innerHTML = '<h2>' + section + '</h2>' + note;
   }
   function route() {
@@ -851,7 +903,7 @@
     if (!key) return;
     if (el.type === 'number' && (!el.checkValidity() || el.value === '')) {
       $('result').innerHTML = hint(
-        'Enter a number from −100 to 100. The figure retains the last valid values.',
+        'Enter a value between −100 and 100 inclusive. The figure still shows the last valid entries.',
       );
       $('export').disabled = true;
       return;
@@ -1067,52 +1119,83 @@
       'Notation',
       '<dl>' +
         [
-          ['k, e, v', 'The number of links, an oriented link and a site.'],
+          [
+            'k, e, v',
+            'The network has <i>k</i> oriented links. The indices <i>e</i> and <i>v</i> denote a link and a site, respectively. The link runs from its tail <i>e</i><sub>−</sub> to its head <i>e</i><sub>+</sub>.',
+          ],
           [
             D,
-            'The coupling on link <i>e</i>, equal to half the integral of the squared coupling along the link.',
+            'The diffusion constant of link <i>e</i> equals half the integral of the squared coupling along that link. The vector <i>D</i> collects the link couplings.',
           ],
           [
             'N, Δ, τ',
-            'The number of slices, their separation and the averaging time, with 0 ≤ τ ≤ Δ. Sharp slices have τ = 0.',
+            'The record comprises <i>N</i> slices at intervals Δ. Each observation averages the link variable over a time τ, with 0 ≤ τ ≤ Δ. A sharp slice has τ = 0.',
           ],
           [
             'X, Y, Z',
-            'The unwrapped link variable averaged over a slice, the recorded link variable and the probe reading.',
+            '<i>X</i> denotes the unwrapped link variable averaged over the observation interval, <i>Y</i> the link record and <i>Z</i> the probe reading.',
           ],
           [
             'p, B, u',
-            'The site frame, the external field and their combined contribution to the link record.',
+            'The disturbance <i>u</i> is the sum of the frame difference across the link and its response to the external field <i>B</i>. The variable <i>p</i> specifies the frame at a site.',
           ],
-          ['w, χ', 'Link and probe responses to the external field.'],
-          ['η, ξ, Σ', 'Link noise, probe noise and the joint noise covariance on a slice.'],
+          [
+            'w, χ',
+            'The responses of link <i>e</i> and probe <i>j</i> to the field are ' +
+              sym('w', 'e') +
+              ' and ' +
+              sym('χ', 'j') +
+              ', respectively.',
+          ],
+          [
+            'η, ξ, Σ',
+            'The measurement errors on the links and probes are η and ξ, respectively. Their joint covariance on a slice is Σ.',
+          ],
           [
             'K, ' + v2,
-            'The temporal covariance per unit coupling and the variance of a two-slice increment, ' +
+            'At unit coupling, <i>K</i> gives the temporal covariance and ' +
               v2 +
-              ' = 2(2Δ − τ/3).',
+              ' = 2(2Δ − τ/3) gives the variance of an increment over two slices.',
           ],
-          ['M, μ', 'The budget on increments of the disturbance and the unit μ = M/(8Δ).'],
+          [
+            'M, μ',
+            'For increments over one or two slices, <i>M</i> bounds the sum of two mean squares, one for the frame component of the disturbance and the other for the external field. The unit for the spectral masses is μ = <i>M</i>/(8Δ).',
+          ],
           [
             'ρ',
-            'The norm of the unmonitored response of a closed flow. On a ring the flow traverses each link once.',
+            'Consider fields of norm at most one which give zero response at every probe. The greatest flux through a given closed flow is its unmonitored flux ρ. On the ring the flow traverses each link once.',
           ],
           [
             'd',
-            'A change in the couplings. It is hidden if two admissible models with couplings <i>D</i> and <i>D</i> + <i>d</i> give the same joint law of the records.',
+            'A change <i>d</i> is hidden if two admissible models with couplings <i>D</i> and <i>D</i> + <i>d</i> give the same joint law of the records.',
           ],
           [
             omega + '(c)',
-            'The supremum of |<i>c</i> · <i>d</i>| over hidden changes. A zero width means that every admissible law determines <i>c</i> · <i>D</i>.',
+            'The hidden width of <i>c</i> · <i>D</i> is the supremum of |<i>c</i> · <i>d</i>| over hidden changes. A zero width means that every admissible law determines <i>c</i> · <i>D</i>.',
           ],
-          ['Λ, S(d)', 'The cost matrix and Λ<sup>1/2</sup> diag(<i>d</i>) Λ<sup>1/2</sup>.'],
+          [
+            'Λ, S(d)',
+            'The cost matrix Λ weights the change <i>d</i> through the symmetric matrix <i>S</i>(<i>d</i>) = Λ<sup>1/2</sup> diag(<i>d</i>) Λ<sup>1/2</sup>.',
+          ],
           [
             sym('p', '±'),
-            'The sums of the positive eigenvalues of <i>S</i>(<i>d</i>) and the absolute values of the negative ones.',
+            'The positive eigenvalues of <i>S</i>(<i>d</i>) contribute their sum to <i>p</i><sub>+</sub>, whilst the negative eigenvalues contribute the sum of their absolute values to <i>p</i><sub>−</sub>. Both sums count multiplicities.',
+          ],
+          [
+            sym('t', '±') + ', ' + sym('x', '±'),
+            'The admissible region has coordinates ' +
+              sym('t', '+') +
+              ' and ' +
+              sym('t', '−') +
+              '. In units of μ these become ' +
+              sym('x', '±') +
+              ' = ' +
+              sym('t', '±') +
+              '/μ.',
           ],
           [
             alpha + ', ' + beta,
-            'The axis and diagonal suprema of the region for the two spectral masses. The subscript k denotes known covariance and u denotes unknown covariance.',
+            'The suprema of <i>t</i> along the axis and the diagonal correspond to the pairs (<i>t</i>, 0) and (<i>t</i>, <i>t</i>), respectively. The subscripts k and u denote known and unknown noise covariance, respectively.',
           ],
         ]
           .map(([t, d]) => '<dt>' + t + '</dt><dd>' + d + '</dd>')
@@ -1194,7 +1277,7 @@
           name,
         );
     } catch (err) {
-      $('message').textContent = 'Export failed. Choose the vector figure or print this view.';
+      $('message').textContent = 'The export failed. Select another format or print the figure and notes.';
       setTimeout(() => ($('message').textContent = ''), 4500);
     }
   });

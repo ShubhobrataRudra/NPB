@@ -153,7 +153,7 @@ const Figures = (() => {
           i +
           '"><title>Link ' +
           (i + 1) +
-          ', D = ' +
+          ', coupling Dₑ = ' +
           D.toFixed(1) +
           '</title>' +
           trace(points, ink, w + 1, 'opacity=".20" transform="translate(0 1)"') +
@@ -395,7 +395,7 @@ const Figures = (() => {
       label(505, 222, sym('D', 'a')) +
       label(594, 222, sym('D', 'b')) +
       label(685, 222, sym('D', 'c'));
-    return canvas('Two loops joined by one bridge', out);
+    return canvas('Decay of the two spin correlations on a dumbbell', out);
   }
   function widths(s) {
     const [a, b] = Model.scales(s.N, s.noise, s.delta, s.tau, s.M),
@@ -412,7 +412,7 @@ const Figures = (() => {
       'hidden width',
     );
     out +=
-      legend(102, 76, purple, 'total') +
+      legend(102, 76, purple, 'total coupling') +
       legend(102, 104, pink, 'balanced contrast', true) +
       line(x(s.rho), 52, x(s.rho), 378, blue, 1.4, dash);
     for (const [i, c] of [purple, pink].entries())
@@ -496,7 +496,7 @@ const Figures = (() => {
       dot(112, 79, 5, s.f === 0.5 ? ink : 'white', ink) +
       label(131, 85, 'k = ' + s.k + ',   f = 1/' + 1 / s.f, 18, 'start') +
       legend(106, 111, pink, 'σ / (1 + σ)');
-    return canvas('Width of a fixed arc', out);
+    return canvas('Hidden width of an arc on a ring', out);
   }
 
   function region(s, point) {
@@ -576,7 +576,7 @@ const Figures = (() => {
           line(u, v, u, y(0), ink, 1, dash) +
           line(x(0), v, u, v, ink, 1, dash) +
           dot(u, v, 9, 'none', ink, 2.4);
-      out += label(573, 347, a <= 8 && b <= 8 ? '(x₊, x₋)' : 'outside the axes', 17, 'start', ink);
+      out += label(573, 347, a <= 8 && b <= 8 ? '(x₊, x₋)' : 'beyond the scale', 17, 'start', ink);
       out += label(573, 374, '(' + f(a) + ', ' + f(b) + ')', 17, 'start', ink);
     }
     return canvas('Spectral masses and the number of slices', out);
@@ -594,7 +594,7 @@ const Figures = (() => {
       'number of slices, N',
       'width for unknown noise / width for known noise',
     );
-    out += legend(483, 74, purple, 'total') + legend(483, 102, pink, 'balanced contrast', true);
+    out += legend(483, 74, purple, 'total coupling') + legend(483, 102, pink, 'balanced contrast', true);
     for (let j = 0; j < 2; j++) {
       const c = [purple, pink][j],
         pts = ns.map((N, i) => [x(i), y(Reference.constants[N][j] / (8 * u))]);
@@ -611,7 +611,7 @@ const Figures = (() => {
           '</g>';
       });
     }
-    return canvas('Axis and diagonal suprema for unknown noise', out);
+    return canvas('Width ratios for the total coupling and a balanced contrast', out);
   }
   return { scene, frames, ramp, orders, bridge, widths, swap, arcs, region, ratios };
 })();
