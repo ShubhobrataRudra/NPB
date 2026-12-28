@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RingRecord",
+  "type": "object",
+  "properties": {
+    "k": {
+      "type": "integer"
+    },
+    "j": {
+      "type": "integer"
+    },
+    "slices": {
+      "type": "string"
+    },
+    "delta": {
+      "type": "number"
+    },
+    "tau": {
+      "type": "number"
+    },
+    "budget": {
+      "type": "number"
+    },
+    "rho": {
+      "type": "number"
+    },
+    "noise": {
+      "type": "string"
+    },
+    "total_width": {
+      "type": "number"
+    },
+    "contrast_width": {
+      "type": "number"
+    }
+  },
+  "required": ["k", "j", "slices", "delta", "tau", "budget", "rho", "noise", "total_width", "contrast_width"],
+  "additionalProperties": false
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8fafc">
+<meta name="description" content="Interactive figures for Shubhobrata Rudra’s study of local couplings, spatial link records and the hidden width on a ring.">
+<title>Identification of local couplings in two-dimensional gauge theory from spatial link records</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to figure</a>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="assets/mark.svg" alt="" width="38" height="38">Interactive figures</div>
+    <div class="tools">
+      <button id="notation" aria-label="Notation" title="Notation"><span data-icon="book"></span><span>Notation</span></button>
+      <button id="original" aria-label="Original figures" title="Original figures"><span data-icon="layers"></span><span>Original figures</span></button>
+      <div class="download">
+        <button id="export" class="primary" aria-expanded="false" aria-controls="exports"><span data-icon="download"></span>Export<span data-icon="down"></span></button>
+        <div id="exports" hidden>
+          <button data-save="svg">Vector figure <b>SVG</b></button>
+          <button data-save="png">Raster figure <b>PNG</b></button>
+          <button data-save="csv">Numerical data <b>CSV</b></button>
+          <button data-save="json">Current values <b>JSON</b></button>
+          <button data-save="print">Print this view<span data-icon="print"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Identification of local couplings in <span class="word">two-dimensional</span> <span class="word">gauge theory</span> from spatial link records</h1>
+    <div class="author"><strong>Shubhobrata Rudra</strong><span>National Institute of Technology Rourkela</span></div>
+  </div>
+  <nav id="chapters" aria-label="Figures"></nav>
+  <div id="modes" aria-label="Views"></div>
+  <div id="workspace" tabindex="-1">
+    <figure>
+      <div class="figure-top"><h2 id="heading"></h2><button id="expand" class="square" aria-label="Enlarge figure" title="Enlarge figure"><span data-icon="expand"></span></button></div>
+      <div id="chart"></div>
+      <figcaption id="caption"></figcaption>
+    </figure>
+    <aside aria-labelledby="params">
+      <div class="params"><h2 id="params"><span data-icon="sliders"></span>Parameters</h2><button id="reset" title="Restore this view"><span data-icon="reset"></span>Reset</button></div>
+      <div id="inputs"></div>
+      <div id="result" role="status"></div>
+    </aside>
+  </div>
+  <article id="notes"></article>
+  <div id="pager"></div>
+  <noscript>Enable JavaScript to display the interactive figures.</noscript>
+</main>
+<footer class="wrap"><span>Shubhobrata Rudra</span><a id="source" href="https://github.com/ShubhobrataRudra/NPB" target="_blank" rel="noopener"><span data-icon="code"></span>Source code<span data-icon="external"></span></a></footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-top"><h2 id="dialog-title"></h2><button class="square" aria-label="Close" id="close"><span data-icon="close"></span></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="message" role="status"></div>
+<script src="reference.js"></script>
+<script src="model.js"></script>
+<script src="figures.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
