@@ -51,43 +51,39 @@
       files: ['1'],
       title: 'Spatial observations on a ring of six links',
       caption:
-        'Each link retains its coupling ' +
+        'Three-slice observations on a six-link ring: link shading encodes ' +
         D +
-        ', indicated by its thickness and shade, over the three slices. The arrows at the sites indicate the gauge frames. The probe records one component of the external field ' +
+        ', site arrows mark gauge frames, and the probe samples ' +
         sym('B', 'n') +
-        ' on the middle slice.',
+        '.',
     },
     {
       files: ['2a', '2b'],
       title: 'Dependence of the hidden width on the unmonitored flux',
       caption:
-        '(a) The highlighted link belongs to a dumbbell, a ring or a tetrahedron. (b) For known noise the width of its coupling, in units of ' +
+        '(a) Highlighted link across dumbbell, ring and tetrahedron topologies. (b) Known-noise width in units of ' +
         unit +
-        ', has order 1, ρ and ρ², respectively, as ρ ↓ 0. Each member of the chosen loop basis has an independent flux response of amplitude ρ. Equations (11) and (8) define ' +
-        M +
-        ' and ' +
-        v2 +
-        '.',
+        ', scaling as 1, ρ and ρ² as ρ ↓ 0.',
     },
     {
       files: ['3a', '3b'],
       title: 'Hidden changes on a ring with known noise, in units of ' + unit,
       caption:
-        '(a) The total ' +
+        '(a) Total ' +
         sym('d', 1) +
         ' + ' +
         sym('d', 2) +
-        ' and the difference ' +
+        ' and difference ' +
         sym('d', 1) +
         ' − ' +
         sym('d', 2) +
-        ' on a two-link ring. The outlines show the sections at ρ = 0.25 and 0.6 and their projections onto the base. The points mark the limiting swaps in (37). (b) The width of an arc occupying a fraction <i>f</i> = 1/2 (filled symbols) or <i>f</i> = 1/8 (open symbols) of a ring of <i>k</i> links. The surface represents the limit in Theorem 5.2(b).',
+        ' on two links (sections at ρ = 0.25, 0.6). (b) Arc width versus <i>k</i> for <i>f</i> = 1/2 and 1/8.',
     },
     {
       files: ['4'],
       title: 'Spectral masses ' + sym('t', '+') + ' and ' + sym('t', '−') + ' in units of μ = ' + M + '/(8Δ)',
       caption:
-        'The separate levels show the three-slice region, the closures of the regions for <i>N</i> = 4, 6, their limiting region as <i>N</i> → ∞, and the square for known noise and sharp slices. For <i>N</i> = 3 the dashed segments exclude their interiors and the open points mark excluded endpoints. The filled points on the diagonal give the suprema β<sub>u</sub>/μ.',
+        'Feasible spectral-mass regions for <i>N</i> = 3, 4, 6, the <i>N</i> → ∞ limit, and known noise (sharp slices). Diagonal points mark β<sub>u</sub>/μ.',
     },
   ];
   const views = [
@@ -486,7 +482,7 @@
         note =
           '<p>The thickness and shade of a link represent its coupling ' +
           D +
-          '. Each link retains its coupling on all three slices, whilst the arrows at its ends follow the drift of the gauge frames.</p>' +
+          '. Each link retains its coupling on all three slices, and the site arrows follow the drift of the gauge frames.</p>' +
           '<p>On slice <i>n</i> the link record ' +
           sym('Y', 'e,n') +
           ' contains the unwrapped link variable ' +
@@ -503,7 +499,7 @@
           ) +
           '<p>The frame ' +
           sym('p', 'v,n') +
-          ' at site <i>v</i> may vary from one slice to the next. This variation constitutes the gauge noise.</p>' +
+          ' at site <i>v</i> may vary from one slice to the next. This variation is the gauge noise.</p>' +
           '<p>In U(1) gauge theory with trivial initial holonomy, the expectation of the Wilson loop round the ring at Euclidean time <i>t</i> &gt; 0 is exp(−<i>t</i> ∑ ' +
           D +
           '). The expectation determines the total coupling. A redistribution of this total amongst the links leaves it unaltered.</p>';
@@ -739,7 +735,7 @@
         else {
           guide = 'The selected curve bounds the closure of the region.';
           result += hint(
-            'The calculation gives the boundary in 33 directions. It leaves open which boundary points belong to the region.',
+            'The calculation traces the boundary across 33 directions.',
           );
         }
         section = 'The admissible spectral masses';
@@ -1163,7 +1159,7 @@
           ],
           [
             'ρ',
-            'Consider fields of norm at most one which give zero response at every probe. The greatest flux through a given closed flow is its unmonitored flux ρ. On the ring the flow traverses each link once.',
+            'Consider fields of norm at most one that give zero response at every probe. The greatest flux through a given closed flow is its unmonitored flux ρ. On the ring the flow traverses each link once.',
           ],
           [
             'd',
@@ -1195,7 +1191,7 @@
           ],
           [
             alpha + ', ' + beta,
-            'The suprema of <i>t</i> along the axis and the diagonal correspond to the pairs (<i>t</i>, 0) and (<i>t</i>, <i>t</i>), respectively. The subscripts k and u denote known and unknown noise covariance, respectively.',
+            'The axis and diagonal suprema correspond to (<i>t</i>, 0) and (<i>t</i>, <i>t</i>). Subscripts k and u denote known and unknown noise covariance.',
           ],
         ]
           .map(([t, d]) => '<dt>' + t + '</dt><dd>' + d + '</dd>')
